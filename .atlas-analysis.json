@@ -1,0 +1,79 @@
+{
+  "projectType": "frontend",
+  "projectName": "GymApp",
+  "projectDescription": "A cross-platform React Native mobile application built with Expo featuring file-based routing and custom theming",
+  "theme": "palm",
+  "primaryColor": "#7c7c7c",
+  "lightColor": "#0a0a0a",
+  "darkColor": "#c9c9c9",
+  "navigation": {
+    "tabs": [
+      {
+        "tab": "Documentation",
+        "groups": [
+          {
+            "group": "Get Started",
+            "pages": [
+              "introduction",
+              "quickstart",
+              "installation"
+            ]
+          },
+          {
+            "group": "Core Concepts",
+            "pages": [
+              "concepts/project-structure",
+              "concepts/routing",
+              "concepts/theming"
+            ]
+          },
+          {
+            "group": "Components",
+            "pages": [
+              "components/overview",
+              "components/themed-components",
+              "components/ui-components"
+            ]
+          },
+          {
+            "group": "Hooks",
+            "pages": [
+              "hooks/use-color-scheme",
+              "hooks/use-theme-color"
+            ]
+          },
+          {
+            "group": "Guides",
+            "pages": [
+              "guides/development",
+              "guides/styling",
+              "guides/deployment"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "keyFeatures": [
+    "Expo Router file-based navigation",
+    "Cross-platform support (iOS, Android, Web)",
+    "Custom theming system with light/dark mode",
+    "Reusable themed components",
+    "Tab-based navigation structure",
+    "React Native Reanimated animations"
+  ],
+  "publicApiSurface": [
+    "ThemedText component",
+    "ThemedView component",
+    "Collapsible component",
+    "IconSymbol component",
+    "ParallaxScrollView component",
+    "HelloWave component",
+    "ExternalLink component",
+    "HapticTab component",
+    "useColorScheme hook",
+    "useThemeColor hook",
+    "Colors theme constants",
+    "Fonts theme constants"
+  ]
+}
