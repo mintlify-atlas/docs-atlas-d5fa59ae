@@ -1,0 +1,432 @@
+---
+title: Deployment Guide
+description: Build and deploy GymApp to iOS, Android, and Web
+---
+
+## Overview
+
+GymApp can be deployed to three platforms:
+- **iOS** - iPhone and iPad via App Store
+- **Android** - Phones and tablets via Google Play
+- **Web** - Static website hosted anywhere
+
+## Prerequisites
+
+Before deploying, ensure you have:
+
+<Steps>
+  <Step title="Expo Account">
+    Create a free account at [expo.dev](https://expo.dev)
+  </Step>
+
+  <Step title="Install EAS CLI">
+    ```bash
+    npm install -g eas-cli
+    ```
+  </Step>
+
+  <Step title="Login to EAS">
+    ```bash
+    eas login
+    ```
+  </Step>
+
+  <Step title="Platform Accounts">
+    - **iOS**: Apple Developer Account ($99/year)
+    - **Android**: Google Play Developer Account ($25 one-time)
+    - **Web**: Any static hosting (Vercel, Netlify, etc.)
+  </Step>
+</Steps>
+
+## Web Deployment
+
+GymApp is configured for static web export (`"output": "static"` in app.json).
+
+### Building for Web
+
+<Steps>
+  <Step title="Install Dependencies">
+    Ensure all dependencies are installed:
+    ```bash
+    npm install
+    ```
+  </Step>
+
+  <Step title="Build Static Files">
+    ```bash
+    npx expo export --platform web
+    ```
+    This creates optimized static files in the `dist/` directory.
+  </Step>
+
+  <Step title="Test Locally">
+    Preview the production build:
+    ```bash
+    npm run web
+    ```
+    Or serve the dist folder:
+    ```bash
+    npx serve dist
+    ```
+  </Step>
+</Steps>
+
+### Deploying to Vercel
+
+```bash
+# Install Vercel CLI
+npm install -g vercel
+
+# Deploy
+vercel deploy dist
+```
+
+### Deploying to Netlify
+
+```bash
+# Install Netlify CLI
+npm install -g netlify-cli
+
+# Deploy
+netlify deploy --dir=dist --prod
+```
+
+<Tip>
+  The web build uses `react-native-web` to render React Native components in the browser. Most features work identically across platforms.
+</Tip>
+
+## iOS Deployment
+
+GymApp supports iOS deployment with tablet support enabled (`"supportsTablet": true`).
+
+### Initial Setup
+
+<Steps>
+  <Step title="Configure EAS">
+    Initialize EAS in your project:
+    ```bash
+    eas build:configure
+    ```
+    This creates `eas.json` with build configurations.
+  </Step>
+
+  <Step title="Update app.json">
+    Ensure iOS configuration is complete:
+    ```json
+    {
+      "expo": {
+        "ios": {
+          "supportsTablet": true,
+          "bundleIdentifier": "com.yourcompany.acgym"
+        }
+      }
+    }
+    ```
+  </Step>
+
+  <Step title="Prepare Assets">
+    Verify your iOS icon exists at:
+    ```
+    assets/images/icon.png
+    ```
+    Should be 1024x1024px PNG.
+  </Step>
+</Steps>
+
+### Building for iOS
+
+**Development Build:**
+```bash
+eas build --platform ios --profile development
+```
+
+**Production Build:**
+```bash
+eas build --platform ios --profile production
+```
+
+**Submit to App Store:**
+```bash
+eas submit --platform ios
+```
+
+<Warning>
+  GymApp uses the **New Architecture** (`newArchEnabled: true`). Ensure all dependencies are compatible before building for production.
+</Warning>
+
+### Testing iOS Builds
+
+Install development builds on device:
+```bash
+# Build and install via USB
+eas build --platform ios --profile development --local
+```
+
+Or use TestFlight for beta testing:
+```bash
+eas submit --platform ios --latest
+```
+
+## Android Deployment
+
+GymApp is configured with adaptive icons and edge-to-edge display.
+
+### Android Configuration
+
+Key settings in `app.json`:
+
+```json
+{
+  "expo": {
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#E6F4FE",
+        "foregroundImage": "./assets/images/android-icon-foreground.png",
+        "backgroundImage": "./assets/images/android-icon-background.png",
+        "monochromeImage": "./assets/images/android-icon-monochrome.png"
+      },
+      "edgeToEdgeEnabled": true,
+      "predictiveBackGestureEnabled": false,
+      "package": "com.yourcompany.acgym"
+    }
+  }
+}
+```
+
+### Building for Android
+
+<Steps>
+  <Step title="Prepare Icons">
+    Ensure adaptive icon assets exist:
+    - `assets/images/android-icon-foreground.png`
+    - `assets/images/android-icon-background.png`
+    - `assets/images/android-icon-monochrome.png`
+  </Step>
+
+  <Step title="Build APK/AAB">
+    ```bash
+    # Development build
+    eas build --platform android --profile development
+    
+    # Production build (AAB for Play Store)
+    eas build --platform android --profile production
+    ```
+  </Step>
+
+  <Step title="Submit to Play Store">
+    ```bash
+    eas submit --platform android
+    ```
+  </Step>
+</Steps>
+
+### Testing Android Builds
+
+Install APK directly on device:
+```bash
+# Build APK locally
+eas build --platform android --profile development --local
+
+# Install via ADB
+adb install path-to-your-app.apk
+```
+
+<Tip>
+  Use **internal testing tracks** on Google Play for quick testing without full review process.
+</Tip>
+
+## Build Profiles
+
+Create different build configurations in `eas.json`:
+
+```json
+{
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal"
+    },
+    "preview": {
+      "distribution": "internal"
+    },
+    "production": {
+      "distribution": "store"
+    }
+  }
+}
+```
+
+## Environment Variables
+
+Manage secrets and configuration:
+
+```bash
+# Set environment variable for build
+eas build --platform ios --profile production \
+  --non-interactive \
+  --clear-cache
+
+# Or use eas.json
+{
+  "build": {
+    "production": {
+      "env": {
+        "API_URL": "https://api.example.com"
+      }
+    }
+  }
+}
+```
+
+Access in code:
+```typescript
+import Constants from 'expo-constants';
+
+const apiUrl = Constants.expoConfig?.extra?.apiUrl;
+```
+
+## Over-The-Air (OTA) Updates
+
+Deploy JavaScript updates without rebuilding:
+
+```bash
+# Install EAS Update
+npm install expo-updates
+
+# Configure in app.json
+{
+  "expo": {
+    "updates": {
+      "url": "https://u.expo.dev/[your-project-id]"
+    }
+  }
+}
+
+# Publish update
+eas update --branch production --message "Bug fixes"
+```
+
+<Warning>
+  OTA updates can only update JavaScript and assets. Native code changes require a new build.
+</Warning>
+
+## Deep Linking
+
+GymApp is configured with the scheme `acgymmobile://`:
+
+```json
+{
+  "expo": {
+    "scheme": "acgymmobile"
+  }
+}
+```
+
+Test deep links:
+```bash
+# iOS
+xcrun simctl openurl booted acgymmobile://path/to/screen
+
+# Android
+adb shell am start -W -a android.intent.action.VIEW \
+  -d "acgymmobile://path/to/screen" com.yourcompany.acgym
+```
+
+## Pre-Deployment Checklist
+
+<Steps>
+  <Step title="Update Version">
+    Increment version in `app.json`:
+    ```json
+    {
+      "expo": {
+        "version": "1.0.1"
+      }
+    }
+    ```
+  </Step>
+
+  <Step title="Test All Platforms">
+    ```bash
+    npm run ios
+    npm run android
+    npm run web
+    ```
+  </Step>
+
+  <Step title="Run Linter">
+    ```bash
+    npm run lint
+    ```
+  </Step>
+
+  <Step title="Test Both Themes">
+    Test app in both light and dark mode on all platforms.
+  </Step>
+
+  <Step title="Verify Assets">
+    - App icon (1024x1024)
+    - Splash screen
+    - Adaptive icons (Android)
+    - Favicon (Web)
+  </Step>
+
+  <Step title="Review Configuration">
+    Check `app.json` for:
+    - Correct bundle identifiers
+    - Proper orientation settings
+    - Appropriate permissions
+  </Step>
+</Steps>
+
+## Common Issues
+
+### Build Fails with Native Dependencies
+
+GymApp uses several native modules that require rebuilding:
+
+```bash
+# Clear cache and rebuild
+eas build --platform ios --profile production --clear-cache
+```
+
+### New Architecture Compatibility
+
+Some libraries may not support the New Architecture yet. Check compatibility at:
+- [React Native Directory](https://reactnative.directory/)
+- Library's GitHub issues
+
+<Warning>
+  If you encounter issues with the New Architecture, you can disable it by setting `"newArchEnabled": false` in app.json, but you'll lose performance benefits.
+</Warning>
+
+### Web Build Missing Assets
+
+Ensure assets are properly imported:
+```typescript
+// ✅ Correct
+import icon from './assets/icon.png';
+
+// ❌ Wrong (won't bundle)
+const icon = './assets/icon.png';
+```
+
+## Monitoring and Analytics
+
+Consider adding crash reporting and analytics:
+
+```bash
+# Sentry for crash reporting
+npx expo install @sentry/react-native
+
+# Expo Analytics
+npx expo install expo-analytics
+```
+
+## Next Steps
+
+- Review [Development Workflow](/guides/development) for debugging production issues
+- Check [Styling Guide](/guides/styling) for theming deployed apps
+- Set up CI/CD with GitHub Actions and EAS
+- Configure app store listings and screenshots
+- Plan update strategy (OTA vs full rebuilds)

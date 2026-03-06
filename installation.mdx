@@ -1,0 +1,257 @@
+---
+title: Installation
+description: Set up your development environment and install GymApp dependencies
+---
+
+This guide will help you set up your development environment and install all necessary dependencies for GymApp.
+
+## Prerequisites
+
+Before you begin, ensure you have the following installed:
+
+- **Node.js** (v18 or later)
+- **npm**, **yarn**, **pnpm**, or **bun** package manager
+- **Git** for version control
+
+<Note>
+GymApp is built with Expo SDK 54 and React Native 0.81.4, which requires Node.js 18 or higher.
+</Note>
+
+## Platform-Specific Requirements
+
+<Tabs>
+  <Tab title="iOS">
+    - **macOS** (required for iOS development)
+    - **Xcode** 14.0 or later
+    - **CocoaPods** (installed via `sudo gem install cocoapods`)
+    - iOS Simulator (included with Xcode)
+
+    <Tip>
+    Run `xcode-select --install` to ensure you have the Xcode Command Line Tools installed.
+    </Tip>
+  </Tab>
+  <Tab title="Android">
+    - **Android Studio** (latest stable version)
+    - **Android SDK** (API level 33 or higher)
+    - **Java Development Kit (JDK)** 17
+    - Android Emulator or physical device with USB debugging enabled
+
+    <Warning>
+    Make sure to set up your `ANDROID_HOME` environment variable to point to your Android SDK location.
+    </Warning>
+  </Tab>
+  <Tab title="Web">
+    - Any modern web browser (Chrome, Firefox, Safari, or Edge)
+    - No additional setup required
+  </Tab>
+</Tabs>
+
+## Clone the Repository
+
+First, clone the GymApp repository to your local machine:
+
+```bash
+git clone <repository-url>
+cd acgym-mobile
+```
+
+## Install Dependencies
+
+Install the project dependencies using your preferred package manager:
+
+<CodeGroup>
+```bash npm
+npm install
+```
+
+```bash yarn
+yarn install
+```
+
+```bash pnpm
+pnpm install
+```
+
+```bash bun
+bun install
+```
+</CodeGroup>
+
+This will install all required dependencies including:
+
+- **Expo SDK 54** - The framework for universal React applications
+- **React 19.1.0** - The UI library
+- **React Native 0.81.4** - The native platform bindings
+- **Expo Router 6** - File-based routing for navigation
+- **React Native Reanimated 4.1** - High-performance animations
+- **TypeScript 5.9** - Type-safe development
+
+<Note>
+The complete dependency list can be found in `package.json` at the root of the project.
+</Note>
+
+## Verify Installation
+
+Once the installation is complete, verify that everything is set up correctly:
+
+<Steps>
+  <Step title="Check Expo CLI">
+    Verify that Expo is installed correctly:
+
+    ```bash
+    npx expo --version
+    ```
+
+    You should see the Expo version number (54.x.x).
+  </Step>
+
+  <Step title="Check TypeScript">
+    Verify TypeScript is available:
+
+    ```bash
+    npx tsc --version
+    ```
+
+    You should see version 5.9.2 or higher.
+  </Step>
+
+  <Step title="Run Type Check">
+    Ensure there are no TypeScript errors:
+
+    ```bash
+    npx tsc --noEmit
+    ```
+
+    This should complete without errors.
+  </Step>
+</Steps>
+
+## Project Configuration
+
+GymApp comes pre-configured with the following settings:
+
+### TypeScript Configuration
+
+The project uses strict TypeScript settings defined in `tsconfig.json`:
+
+```json tsconfig.json
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": ["./*"]
+    }
+  }
+}
+```
+
+<Tip>
+The `@/*` path alias allows you to import files using absolute paths, e.g., `import { Component } from '@/components/Component'`.
+</Tip>
+
+### Expo Configuration
+
+Key features enabled in `app.json`:
+
+- **New Architecture**: Enabled for improved performance
+- **Typed Routes**: Type-safe navigation with Expo Router
+- **React Compiler**: Experimental automatic optimization
+- **Edge-to-Edge UI**: Modern Android experience
+- **Universal Platforms**: iOS, Android, and Web support
+
+## Development Environment Setup
+
+### Configure Your Code Editor
+
+For the best development experience with TypeScript and React Native:
+
+**Visual Studio Code (Recommended)**
+
+Install these extensions:
+
+- ESLint
+- Prettier
+- React Native Tools
+- TypeScript and JavaScript Language Features
+
+### Set Up Environment Variables
+
+If your project requires environment variables, create a `.env` file in the root directory:
+
+```bash
+cp .env.example .env
+```
+
+<Warning>
+Never commit `.env` files containing secrets to version control. They should be listed in `.gitignore`.
+</Warning>
+
+## Troubleshooting
+
+### Clear Cache
+
+If you encounter issues, try clearing the cache:
+
+<CodeGroup>
+```bash npm
+npm start -- --clear
+```
+
+```bash yarn
+yarn start --clear
+```
+
+```bash pnpm
+pnpm start --clear
+```
+
+```bash bun
+bun start --clear
+```
+</CodeGroup>
+
+### Reset Dependencies
+
+For persistent issues, try resetting your dependencies:
+
+```bash
+rm -rf node_modules
+rm package-lock.json # or yarn.lock, pnpm-lock.yaml, bun.lockb
+npm install
+```
+
+### Common Issues
+
+<AccordionGroup>
+  <Accordion title="Metro bundler won't start">
+    - Ensure no other processes are using port 8081
+    - Try clearing the Metro cache: `npx expo start --clear`
+    - Restart your terminal and try again
+  </Accordion>
+
+  <Accordion title="TypeScript errors in node_modules">
+    - This is usually safe to ignore
+    - Run `npx expo install --fix` to ensure compatible versions
+    - Check that you're using Node.js 18 or higher
+  </Accordion>
+
+  <Accordion title="Android build fails">
+    - Verify ANDROID_HOME is set correctly
+    - Ensure Android SDK platform 33+ is installed
+    - Clean the Android build: `cd android && ./gradlew clean`
+  </Accordion>
+</AccordionGroup>
+
+## Next Steps
+
+Now that you have GymApp installed, you're ready to start development:
+
+<CardGroup cols={2}>
+  <Card title="Quickstart" icon="rocket" href="/quickstart">
+    Get your app running in minutes
+  </Card>
+  <Card title="Project Structure" icon="folder-tree" href="/concepts/project-structure">
+    Understand the codebase organization
+  </Card>
+</CardGroup>

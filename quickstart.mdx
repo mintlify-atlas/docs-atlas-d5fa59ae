@@ -1,80 +1,429 @@
 ---
-title: "Quickstart"
-description: "Start building awesome documentation in minutes"
+title: Quickstart
+description: Get GymApp running on iOS, Android, and Web in minutes
 ---
 
-## Get started in three steps
-
-Get your documentation site running locally and make your first customization.
-
-### Step 1: Set up your local environment
-
-<AccordionGroup>
-  <Accordion icon="copy" title="Clone your docs locally">
-    During the onboarding process, you created a GitHub repository with your docs content if you didn't already have one. You can find a link to this repository in your [dashboard](https://dashboard.mintlify.com).
-    
-    To clone the repository locally so that you can make and preview changes to your docs, follow the [Cloning a repository](https://docs.github.com/en/repositories/creating-and-managing-repositories/cloning-a-repository) guide in the GitHub docs.
-  </Accordion>
-  <Accordion icon="rectangle-terminal" title="Start the preview server">
-    1. Install the Mintlify CLI: `npm i -g mint`
-    2. Navigate to your docs directory and run: `mint dev`
-    3. Open `http://localhost:3000` to see your docs live!
-    
-    <Tip>Your preview updates automatically as you edit files.</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 2: Deploy your changes
-
-<AccordionGroup>
-  <Accordion icon="github" title="Install our GitHub app">
-    Install the Mintlify GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app).
-    
-    Our GitHub app automatically deploys your changes to your docs site, so you don't need to manage deployments yourself.
-</Accordion>
-<Accordion icon="palette" title="Update your site name and colors">
-    For a first change, let's update the name and colors of your docs site.
-
-    1. Open `docs.json` in your editor.
-    2. Change the `"name"` field to your project name.
-    3. Update the `"colors"` to match your brand.
-    4. Save and see your changes instantly at `http://localhost:3000`.
-
-    <Tip>Try changing the primary color to see an immediate difference!</Tip>
-  </Accordion>
-</AccordionGroup>
-
-### Step 3: Go live
-
-<Accordion icon="rocket" title="Publish your docs">
-  1. Commit and push your changes.
-  2. Your docs will update and be live in moments!
-</Accordion>
-
-## Next steps
-
-Now that you have your docs running, explore these key features:
-
-<CardGroup cols={2}>
-
-<Card title="Write Content" icon="pen-to-square" href="/essentials/markdown">
-  Learn MDX syntax and start writing your documentation.
-</Card>
-
-<Card title="Customize style" icon="palette" href="/essentials/settings">
-  Make your docs match your brand perfectly.
-</Card>
-
-<Card title="Add code examples" icon="square-code" href="/essentials/code">
-  Include syntax-highlighted code blocks.
-</Card>
-
-<Card title="API documentation" icon="code" href="/api-reference/introduction">
-  Auto-generate API docs from OpenAPI specs.
-</Card>
-
-</CardGroup>
+This quickstart guide will help you run GymApp on your development machine. By the end of this guide, you'll have the app running on iOS Simulator, Android Emulator, or your web browser.
 
 <Note>
-  **Need help?** See our [full documentation](https://mintlify.com/docs) or join our [community](https://mintlify.com/community).
+Make sure you've completed the [installation guide](/installation) before proceeding.
+</Note>
+
+## Start the Development Server
+
+Navigate to your project directory and start the Expo development server:
+
+<CodeGroup>
+```bash npm
+npm start
+```
+
+```bash yarn
+yarn start
+```
+
+```bash pnpm
+pnpm start
+```
+
+```bash bun
+bun start
+```
+</CodeGroup>
+
+This will start the Metro bundler and display a QR code along with several options to launch the app.
+
+<Tip>
+Use `npm start -- --clear` to clear the bundler cache if you encounter any issues.
+</Tip>
+
+## Choose Your Platform
+
+<Tabs>
+  <Tab title="iOS">
+    ### Run on iOS Simulator
+
+    <Steps>
+      <Step title="Launch iOS Simulator">
+        With the development server running, press `i` in the terminal, or run:
+
+        <CodeGroup>
+        ```bash npm
+        npm run ios
+        ```
+
+        ```bash yarn
+        yarn ios
+        ```
+
+        ```bash pnpm
+        pnpm ios
+        ```
+
+        ```bash bun
+        bun ios
+        ```
+        </CodeGroup>
+
+        This will automatically open the iOS Simulator and install the app.
+      </Step>
+
+      <Step title="Wait for Build">
+        The first build may take a few minutes. You'll see build progress in the terminal.
+
+        <Note>
+        Subsequent builds will be much faster thanks to Metro's caching.
+        </Note>
+      </Step>
+
+      <Step title="App Launches">
+        Once the build completes, the app will automatically launch on the simulator.
+
+        You should see the GymApp home screen with a "Welcome!" message.
+      </Step>
+    </Steps>
+
+    ### Test on Physical iOS Device
+
+    1. Install **Expo Go** from the App Store
+    2. Ensure your phone and computer are on the same Wi-Fi network
+    3. Scan the QR code shown in the terminal with your iPhone camera
+    4. Tap the notification to open in Expo Go
+
+    <Warning>
+    For production builds, you'll need to create a development build instead of using Expo Go. See [Deployment Guide](/guides/deployment) for details.
+    </Warning>
+  </Tab>
+
+  <Tab title="Android">
+    ### Run on Android Emulator
+
+    <Steps>
+      <Step title="Start Android Emulator">
+        First, ensure you have an Android emulator created in Android Studio. Then start it:
+
+        ```bash
+        # List available emulators
+        emulator -list-avds
+
+        # Start a specific emulator
+        emulator -avd <emulator-name>
+        ```
+
+        Or launch it through Android Studio: **Tools > Device Manager > Play button**
+      </Step>
+
+      <Step title="Launch the App">
+        With the emulator running and the development server started, press `a` in the terminal, or run:
+
+        <CodeGroup>
+        ```bash npm
+        npm run android
+        ```
+
+        ```bash yarn
+        yarn android
+        ```
+
+        ```bash pnpm
+        pnpm android
+        ```
+
+        ```bash bun
+        bun android
+        ```
+        </CodeGroup>
+      </Step>
+
+      <Step title="Wait for Build">
+        The app will build and install on the emulator. The first build takes several minutes.
+
+        <Tip>
+        You can monitor build progress in the terminal. The Gradle daemon will cache dependencies for faster subsequent builds.
+        </Tip>
+      </Step>
+
+      <Step title="App Launches">
+        Once installed, the app will automatically launch and you'll see the home screen.
+      </Step>
+    </Steps>
+
+    ### Test on Physical Android Device
+
+    1. Enable **Developer Options** on your Android device:
+       - Go to **Settings > About Phone**
+       - Tap **Build Number** 7 times
+    2. Enable **USB Debugging** in **Developer Options**
+    3. Connect your device via USB
+    4. Run `adb devices` to verify connection
+    5. Run the Android command above, and the app will install on your device
+
+    Alternatively, use **Expo Go**:
+
+    1. Install **Expo Go** from Google Play Store
+    2. Ensure your phone and computer are on the same Wi-Fi network
+    3. Scan the QR code in the terminal with the Expo Go app
+  </Tab>
+
+  <Tab title="Web">
+    ### Run on Web Browser
+
+    <Steps>
+      <Step title="Launch Web Version">
+        With the development server running, press `w` in the terminal, or run:
+
+        <CodeGroup>
+        ```bash npm
+        npm run web
+        ```
+
+        ```bash yarn
+        yarn web
+        ```
+
+        ```bash pnpm
+        pnpm web
+        ```
+
+        ```bash bun
+        bun web
+        ```
+        </CodeGroup>
+      </Step>
+
+      <Step title="Browser Opens">
+        Your default browser will open automatically to `http://localhost:8081`.
+
+        <Note>
+        The web version uses react-native-web to render React Native components as web elements.
+        </Note>
+      </Step>
+
+      <Step title="Explore the App">
+        You can now interact with the app directly in your browser. Use browser DevTools for debugging.
+      </Step>
+    </Steps>
+
+    ### Web-Specific Features
+
+    The web version has some unique capabilities:
+
+    - **Static Export**: Configured for static output in `app.json`
+    - **Hot Reload**: Instant updates as you edit code
+    - **Responsive Design**: Test different screen sizes using browser DevTools
+  </Tab>
+</Tabs>
+
+## Explore the App Structure
+
+GymApp uses Expo Router for file-based routing. Here's what you'll find:
+
+### Main Entry Point
+
+The root layout is defined in `app/_layout.tsx`:
+
+```typescript app/_layout.tsx
+import { DarkTheme, DefaultTheme, ThemeProvider } from '@react-navigation/native';
+import { Stack } from 'expo-router';
+import { StatusBar } from 'expo-status-bar';
+import { useColorScheme } from '@/hooks/use-color-scheme';
+
+export default function RootLayout() {
+  const colorScheme = useColorScheme();
+
+  return (
+    <ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
+      <Stack>
+        <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+        <Stack.Screen name="modal" options={{ presentation: 'modal', title: 'Modal' }} />
+      </Stack>
+      <StatusBar style="auto" />
+    </ThemeProvider>
+  );
+}
+```
+
+### Tab Navigation
+
+The app uses tab-based navigation with two main tabs:
+
+- **Home** (`app/(tabs)/index.tsx`) - Welcome screen
+- **Explore** (`app/(tabs)/explore.tsx`) - Features overview
+
+### Modal Example
+
+There's also a modal screen at `app/modal.tsx` demonstrating modal presentation.
+
+## Make Your First Edit
+
+<Steps>
+  <Step title="Open the Home Screen">
+    Open `app/(tabs)/index.tsx` in your code editor.
+  </Step>
+
+  <Step title="Edit the Welcome Text">
+    Find the welcome text and change it:
+
+    ```typescript app/(tabs)/index.tsx lines="21"
+    <ThemedText type="title">Welcome to GymApp!</ThemedText>
+    ```
+  </Step>
+
+  <Step title="Save and See Changes">
+    Save the file and watch the app reload automatically with your changes.
+
+    <Tip>
+    Fast Refresh will update the screen within seconds without losing app state.
+    </Tip>
+  </Step>
+</Steps>
+
+## Development Tools
+
+### Open Developer Menu
+
+Access debugging tools with keyboard shortcuts:
+
+- **iOS Simulator**: `Cmd + D`
+- **Android Emulator**: `Cmd + M` (Mac) or `Ctrl + M` (Windows/Linux)
+- **Web Browser**: `F12` or right-click and select "Inspect"
+
+### Available Tools
+
+<CardGroup cols={2}>
+  <Card title="Reload App" icon="arrow-rotate-right">
+    Manually reload the entire app
+  </Card>
+  <Card title="Toggle Inspector" icon="magnifying-glass">
+    Inspect element layout and styles
+  </Card>
+  <Card title="Toggle Performance" icon="gauge-high">
+    Monitor frame rate and performance
+  </Card>
+  <Card title="Remote Debugging" icon="bug">
+    Debug with Chrome DevTools
+  </Card>
+</CardGroup>
+
+## Run ESLint
+
+GymApp includes ESLint configuration for code quality:
+
+<CodeGroup>
+```bash npm
+npm run lint
+```
+
+```bash yarn
+yarn lint
+```
+
+```bash pnpm
+pnpm lint
+```
+
+```bash bun
+bun lint
+```
+</CodeGroup>
+
+The project uses `eslint-config-expo` for consistent React Native best practices.
+
+## Reset Project Template
+
+The starter code includes example screens. When you're ready to start fresh:
+
+<CodeGroup>
+```bash npm
+npm run reset-project
+```
+
+```bash yarn
+yarn reset-project
+```
+
+```bash pnpm
+pnpm reset-project
+```
+
+```bash bun
+bun reset-project
+```
+</CodeGroup>
+
+This will:
+- Move the current `app` directory to `app-example`
+- Create a blank `app` directory for your code
+- Preserve all the example code for reference
+
+<Warning>
+This action cannot be undone. Make sure to commit any changes you want to keep before running this command.
+</Warning>
+
+## Common Development Commands
+
+Here are the most useful commands from `package.json`:
+
+```json package.json
+{
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web",
+    "lint": "expo lint",
+    "reset-project": "node ./scripts/reset-project.js"
+  }
+}
+```
+
+## Next Steps
+
+Now that you have GymApp running, explore these topics:
+
+<CardGroup cols={2}>
+  <Card title="Project Structure" icon="folder-tree" href="/concepts/project-structure">
+    Learn how the codebase is organized
+  </Card>
+  <Card title="Routing" icon="route" href="/concepts/routing">
+    Understanding Expo Router file-based navigation
+  </Card>
+  <Card title="Theming" icon="palette" href="/concepts/theming">
+    Theme system and styling components
+  </Card>
+  <Card title="Components" icon="cube" href="/components/overview">
+    Explore reusable UI components
+  </Card>
+</CardGroup>
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="App won't reload after changes">
+    - Try refreshing manually from the developer menu
+    - Restart the development server with `--clear` flag
+    - Check that you're editing the correct file
+  </Accordion>
+
+  <Accordion title="Cannot connect to Metro bundler">
+    - Ensure your device/emulator and computer are on the same network
+    - Check that port 8081 is not blocked by a firewall
+    - Try using `--tunnel` flag: `npm start -- --tunnel`
+  </Accordion>
+
+  <Accordion title="iOS Simulator opens but app doesn't install">
+    - Reset the simulator: Device > Erase All Content and Settings
+    - Run `npx expo start --clear` to clear cache
+    - Check Xcode is properly installed: `xcode-select -p`
+  </Accordion>
+
+  <Accordion title="Android build fails with Gradle error">
+    - Clean the Android build: `cd android && ./gradlew clean && cd ..`
+    - Check Java version: `java -version` (should be 17)
+    - Ensure ANDROID_HOME environment variable is set
+  </Accordion>
+</AccordionGroup>
+
+<Note>
+For more help, refer to the [Expo documentation](https://docs.expo.dev) or join the [Expo Discord community](https://chat.expo.dev).
 </Note>

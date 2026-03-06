@@ -1,0 +1,226 @@
+---
+title: Development Workflow
+description: Learn how to develop and debug GymApp effectively
+---
+
+## Getting Started
+
+GymApp uses Expo for development, providing a fast and efficient workflow with hot reload and debugging tools.
+
+### Starting the Development Server
+
+<Steps>
+  <Step title="Install Dependencies">
+    First, install all project dependencies:
+    ```bash
+    npm install
+    ```
+  </Step>
+
+  <Step title="Start Expo Server">
+    Launch the Expo development server:
+    ```bash
+    npm start
+    ```
+    This opens the Expo Dev Tools in your terminal with options to launch on different platforms.
+  </Step>
+
+  <Step title="Choose Your Platform">
+    Run on your desired platform:
+    ```bash
+    npm run ios      # Launch on iOS simulator
+    npm run android  # Launch on Android emulator
+    npm run web      # Launch in web browser
+    ```
+  </Step>
+</Steps>
+
+## Development Options
+
+### Expo Go vs Development Builds
+
+**Expo Go** (Recommended for Getting Started)
+- Quick setup - just scan QR code
+- No native build required
+- Great for JavaScript-only development
+- Limited to Expo SDK modules
+
+**Development Builds** (For Custom Native Code)
+- Required if using custom native modules
+- Full control over native dependencies
+- Supports all React Native libraries
+- Requires native build tools (Xcode/Android Studio)
+
+<Tip>
+  GymApp uses the **New Architecture** (`newArchEnabled: true` in app.json), which provides improved performance and enables features like concurrent rendering.
+</Tip>
+
+### Hot Reload
+
+Expo provides automatic hot reloading out of the box:
+
+- **Fast Refresh**: Automatically reloads when you save changes
+- **Preserves State**: Component state is maintained during reloads
+- **Error Recovery**: Automatically recovers from syntax errors
+
+To manually reload:
+- iOS/Android: Shake device → "Reload"
+- Terminal: Press `r` to reload
+- Web: Standard browser refresh (Cmd+R / Ctrl+R)
+
+## Debugging
+
+### React DevTools
+
+Access React DevTools from the Expo menu:
+
+```bash
+# Press 'j' in terminal to open debugger
+```
+
+This provides:
+- Component hierarchy inspection
+- Props and state inspection
+- Performance profiling
+
+### Console Logging
+
+View logs in your terminal where `npm start` is running. All `console.log()`, `console.warn()`, and `console.error()` statements appear here.
+
+### Debug Menu
+
+Access the debug menu by:
+- iOS Simulator: Cmd+D
+- Android Emulator: Cmd+M (Mac) / Ctrl+M (Windows/Linux)
+- Physical Device: Shake the device
+
+Options include:
+- Reload app
+- Toggle Performance Monitor
+- Toggle Element Inspector
+- Open React DevTools
+
+<Warning>
+  The **React Compiler** experiment is enabled in this project (`reactCompiler: true`). This provides automatic memoization but may require adjustments if you see unexpected re-render behavior.
+</Warning>
+
+## TypeScript Development
+
+GymApp is built with TypeScript for type safety:
+
+### Typed Routes
+
+Expo Router provides typed routes through the `typedRoutes` experiment:
+
+```typescript
+import { router } from 'expo-router';
+
+// Type-safe navigation
+router.push('/explore');
+router.push('/(tabs)/index');
+```
+
+### Type Checking
+
+Run TypeScript type checking:
+
+```bash
+npx tsc --noEmit
+```
+
+### Linting
+
+Check code quality with ESLint:
+
+```bash
+npm run lint
+```
+
+<Tip>
+  Configure your editor (VS Code, WebStorm, etc.) to run ESLint and TypeScript on save for immediate feedback.
+</Tip>
+
+## Project Structure
+
+Key directories:
+
+- `app/` - File-based routing with Expo Router
+- `components/` - Reusable UI components
+- `constants/` - Theme colors, fonts, and configuration
+- `hooks/` - Custom React hooks
+- `assets/` - Images, fonts, and other static resources
+
+## Environment Configuration
+
+GymApp uses `app.json` for Expo configuration:
+
+- **Scheme**: Deep linking with `acgymmobile://`
+- **Orientation**: Portrait mode only
+- **UI Style**: Automatic dark/light mode
+- **New Architecture**: Enabled for performance
+
+## Common Tasks
+
+### Clearing Cache
+
+If you encounter issues, clear the Expo cache:
+
+```bash
+npm start -- --clear
+```
+
+### Resetting Project
+
+Reset to a clean state:
+
+```bash
+npm run reset-project
+```
+
+<Warning>
+  This script may remove customizations. Review the script at `scripts/reset-project.js` before running.
+</Warning>
+
+### Running on Physical Devices
+
+<Steps>
+  <Step title="Install Expo Go">
+    Download Expo Go from the App Store (iOS) or Google Play (Android).
+  </Step>
+
+  <Step title="Connect to Same Network">
+    Ensure your device and development machine are on the same Wi-Fi network.
+  </Step>
+
+  <Step title="Scan QR Code">
+    Open Expo Go and scan the QR code shown in your terminal.
+  </Step>
+</Steps>
+
+## Performance Monitoring
+
+### React Native Performance Monitor
+
+Enable the performance monitor from the debug menu to see:
+- JavaScript frame rate
+- UI frame rate
+- Memory usage
+
+### Reanimated Worklets
+
+GymApp includes `react-native-reanimated` and `react-native-worklets` for smooth animations:
+
+```typescript
+import Animated from 'react-native-reanimated';
+
+// Animations run on the UI thread for 60fps
+```
+
+<Tip>
+  Use `react-native-reanimated` for animations instead of `Animated` API for better performance.
+</Tip>
+
+## Next Steps
+
+- Learn about [Styling](/guides/styling) patterns and theming
+- Explore [Deployment](/guides/deployment) for production builds
